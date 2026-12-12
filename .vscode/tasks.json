@@ -1,0 +1,57 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "ESP32: install board package (once)",
+      "type": "shell",
+      "command": "arduino-cli core update-index --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json && arduino-cli core install esp32:esp32 --additional-urls https://espressif.github.io/arduino-esp32/package_esp32_index.json",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP32: compile",
+      "type": "shell",
+      "command": "arduino-cli compile --fqbn esp32:esp32:esp32 firmware/${input:sketch}",
+      "group": "build",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP32: compile + upload",
+      "type": "shell",
+      "command": "arduino-cli compile --upload -p ${input:port} --fqbn esp32:esp32:esp32 firmware/${input:sketch}",
+      "group": { "kind": "build", "isDefault": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP32: serial monitor (921600)",
+      "type": "shell",
+      "command": "arduino-cli monitor -p ${input:port} -c baudrate=921600",
+      "problemMatcher": []
+    },
+    {
+      "label": "ESP32: list ports",
+      "type": "shell",
+      "command": "arduino-cli board list",
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "sketch",
+      "type": "pickString",
+      "description": "Which program?",
+      "options": [
+        "01_first_light", "02_bit_depth", "03_sample_rate_check", "04_fft_aliasing",
+        "05_stream_to_wav", "06_compute_bound", "07_dual_core_queue", "08_flash_logger",
+        "09_wifi_ntp_timestamps", "10_sound_meter", "11_filters", "12_anomaly_zscore",
+        "13_udp_signed", "14_duty_cycle"
+      ],
+      "default": "01_first_light"
+    },
+    {
+      "id": "port",
+      "type": "promptString",
+      "description": "Serial port (e.g. COM5 or /dev/ttyUSB0)",
+      "default": "COM5"
+    }
+  ]
+}

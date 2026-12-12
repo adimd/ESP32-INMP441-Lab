@@ -1,0 +1,14 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Lab outputs (recordings and plots stay on each student's machine)
+*.wav
+python/analysis.png
+live_log.csv
+
+# Arduino / editor build output
+build/
+.DS_Store
